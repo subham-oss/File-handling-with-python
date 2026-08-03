@@ -62,6 +62,21 @@ def update_file():
     except Exception as e:
         print(f"An error occurred while updating the file: {e}")
 
+
+# create a delete file function
+def delete_file():
+    readAllFilesName()
+    try:
+        file_name = input("Enter the name of the file to delete: ")
+        if Path(file_name).exists():
+            Path(file_name).unlink()
+            print(f"The file '{file_name}' has been deleted successfully.")
+        else:
+            print(f"The file '{file_name}' does not exist.")
+    except Exception as e:
+        print(f"An error occurred while deleting the file: {e}")
+
+
 # main function to run the file handling project
 print("Welcome to the file handling project!")
 
@@ -69,7 +84,7 @@ while True:
     print("Please select an option:")
     print("1. Create a new file")
     print("2. Read an existing file")
-    print("3. Update of an existing file")
+    print("3. Update an existing file")
     print("4. Delete a file")
     print("5. Exit for the program")
 
