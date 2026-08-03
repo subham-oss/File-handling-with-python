@@ -1,5 +1,35 @@
+from pathlib import Path
 
 
+#create a read all file names function which will read all the file names in the current directory
+def readAllFilesName():
+    path=Path('.')
+    for entry in path.iterdir():
+        if entry.is_file():
+            print(entry)
+        
+
+# create a new file function
+def create_file():
+    readAllFilesName()
+    try:
+        file_name = input("Enter the name of the file to create: ")
+        if Path(file_name).suffix:  
+            file_path = Path(file_name)
+            if file_path.exists():
+                print(f"The file '{file_name}' already exists.")
+            else:
+                content = input("Enter the content to write to the file: ")
+                with open(file_name, 'w') as file:
+                    file.write(content)
+                print(f"The file '{file_name}' has been created successfully.")
+        else:
+            raise ValueError("File name must include an extension (e.g., 'example.txt').")
+    except Exception as e:
+        print(f"An error occurred while creating the file: {e}")
+
+
+# main function to run the file handling project
 print("Welcome to the file handling project!")
 
 while True:
