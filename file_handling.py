@@ -29,6 +29,21 @@ def create_file():
         print(f"An error occurred while creating the file: {e}")
 
 
+# create a read file function
+def read_file():
+    readAllFilesName()
+    try:
+        file_name = input("Enter the name of the file to read: ")
+        if Path(file_name).exists():
+            with open(file_name, 'r') as file:
+                content = file.read()
+                print(f"Content of '{file_name}':\n{content}")
+        else:
+            print(f"The file '{file_name}' does not exist.")
+    except Exception as e:
+        print(f"An error occurred while reading the file: {e}")
+
+
 # main function to run the file handling project
 print("Welcome to the file handling project!")
 
