@@ -63,11 +63,30 @@ def update_file():
         print(f"An error occurred while updating the file: {e}")
 
 
+# create an append to file function
+def append_to_file():
+    readAllFilesName()
+    try:
+        file_name = input("Enter the name of the file to append to: ")
+        if Path(file_name).exists():
+            with open(file_name, 'a') as file:
+                new_content = input("Enter the content to append to the file: ")
+                file.write(new_content)
+            print(f"The content has been appended to the file '{file_name}'.")
+        else:
+            print(f"The file '{file_name}' does not exist.")
+    except Exception as e:
+        print(f"An error occurred while appending to the file: {e}")
+
+
 # create a delete file function
 def delete_file():
     readAllFilesName()
     try:
         file_name = input("Enter the name of the file to delete: ")
+        if file_name == "file_handling.py":
+            print("You cannot delete the main file of the project.")
+            return
         if Path(file_name).exists():
             Path(file_name).unlink()
             print(f"The file '{file_name}' has been deleted successfully.")
@@ -85,8 +104,9 @@ while True:
     print("1. Create a new file")
     print("2. Read an existing file")
     print("3. Update an existing file")
-    print("4. Delete a file")
-    print("5. Exit for the program")
+    print("4. Append to an existing file")
+    print("5. Delete a file")
+    print("6. Exit for the program")
 
     option = int(input("Enter your option: "))
 
@@ -97,8 +117,10 @@ while True:
     elif option == 3:
         update_file()
     elif option == 4:
-        delete_file()
+        append_to_file()
     elif option == 5:
+        delete_file()
+    elif option == 6:
         print("Thank you for using the file handling project!")
         break
     else:
