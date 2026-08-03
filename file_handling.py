@@ -44,6 +44,24 @@ def read_file():
         print(f"An error occurred while reading the file: {e}")
 
 
+# create an update file function
+def update_file():
+    readAllFilesName()
+    try:
+        file_name = input("Enter the name of the file to update: ")
+        if Path(file_name).exists():
+            with open(file_name, 'r') as file:
+                content = file.read()
+            print(f"Content of '{file_name}':\n{content}")
+            new_content = input("Enter the new content for the file: ")
+            with open(file_name, 'w') as file:
+                file.write(new_content)
+            print(f"The file '{file_name}' has been updated successfully.")
+        else:
+            print(f"The file '{file_name}' does not exist.")
+    except Exception as e:
+        print(f"An error occurred while updating the file: {e}")
+
 # main function to run the file handling project
 print("Welcome to the file handling project!")
 
@@ -51,7 +69,7 @@ while True:
     print("Please select an option:")
     print("1. Create a new file")
     print("2. Read an existing file")
-    print("3. Append to an existing file")
+    print("3. Update of an existing file")
     print("4. Delete a file")
     print("5. Exit for the program")
 
@@ -62,7 +80,7 @@ while True:
     elif option == 2:
         read_file()
     elif option == 3:
-        append_file()
+        update_file()
     elif option == 4:
         delete_file()
     elif option == 5:
